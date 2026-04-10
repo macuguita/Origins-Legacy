@@ -1,6 +1,6 @@
 [submodule "apoli"]
 	path = apoli
-	url = https://github.com/BluSpring/apoli-legacy.git
+	url = git@github.com:macuguita/Apoli-Legacy.git
 [submodule "calio"]
 	path = calio
-	url = https://github.com/BluSpring/calio-legacy.git
+	url = git@github.com:macuguita/Calio-Legacy.git

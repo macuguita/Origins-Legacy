@@ -3,7 +3,7 @@ package io.github.apace100.origins.screen.tooltip;
 import com.mojang.blaze3d.systems.RenderSystem;
 import io.github.apace100.origins.Origins;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.DynamicUniforms;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -37,23 +37,23 @@ public class CraftingRecipeTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font textRenderer, int x, int y, int width, int height, GuiGraphics context) {
-        this.drawBackground(context, x, y, width, height);
+    public void extractImage(Font font, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
+        this.drawBackground(graphics, x, y, w, h);
         for(int column = 0; column < 3; ++column) {
             for(int row = 0; row < 3; ++row) {
                 int index = column + row * recipeWidth;
                 int slotX = x + 8 + column * 18;
                 int slotY = y + 8 + row * 18;
                 ItemStack stack = column >= recipeWidth ? ItemStack.EMPTY : inputs.get(index);
-                context.renderItem(stack, slotX, slotY);
-                context.renderItemDecorations(textRenderer, stack, slotX, slotY);
+                graphics.item(stack, slotX, slotY);
+                graphics.itemDecorations(font, stack, slotX, slotY);
             }
         }
-        context.renderItem(output, x + 101, y + 25);
-        context.renderItemDecorations(textRenderer, output, x + 101, y + 25);
+        graphics.item(output, x + 101, y + 25);
+        graphics.itemDecorations(font, output, x + 101, y + 25);
     }
 
-    public void drawBackground(GuiGraphics context, int x, int y, int width, int height) {
+    public void drawBackground(GuiGraphicsExtractor context, int x, int y, int width, int height) {
         context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, 130, 86, 256, 256);
     }
 

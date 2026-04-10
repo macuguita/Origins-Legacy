@@ -8,13 +8,14 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 
 import java.util.List;
 
-public record OriginHolder(Identifier id, ItemStack icon, Impact impact, int order, int loadingPriority, boolean choosable, List<Identifier> powerIds, String name, String description, List<OriginUpgrade> upgrades) {
+public record OriginHolder(Identifier id, ItemStackTemplate icon, Impact impact, int order, int loadingPriority, boolean choosable, List<Identifier> powerIds, String name, String description, List<OriginUpgrade> upgrades) {
     public static final StreamCodec<RegistryFriendlyByteBuf, OriginHolder> STREAM_CODEC = ByteBufUtils.composite(
         Identifier.STREAM_CODEC, OriginHolder::id,
-        ItemStack.OPTIONAL_STREAM_CODEC, OriginHolder::icon,
+        ItemStackTemplate.STREAM_CODEC, OriginHolder::icon,
         Impact.STREAM_CODEC, OriginHolder::impact,
         ByteBufCodecs.VAR_INT, OriginHolder::order,
         ByteBufCodecs.VAR_INT, OriginHolder::loadingPriority,

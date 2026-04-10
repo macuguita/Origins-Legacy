@@ -42,7 +42,7 @@ public class OriginUpgradeMixin {
                             component.sync();
                             String announcement = upgrade.get().getAnnouncement();
                             if (!announcement.isEmpty()) {
-                                player.displayClientMessage(Component.translatable(announcement).withStyle(ChatFormatting.GOLD), false);
+                                player.sendSystemMessage(Component.translatable(announcement).withStyle(ChatFormatting.GOLD), false);
                             }
                         }
                     } catch(IllegalArgumentException e) {

@@ -63,13 +63,13 @@ public record CraftingRecipeBadge(Identifier spriteId,
             Component recipeIdText = Component.empty(); // TODO O-L: we don't have access to this data.
             widthLimit = Math.max(130, textRenderer.width(recipeIdText));
             if(prefix != null) TooltipBadge.addLines(tooltips, prefix, textRenderer, widthLimit);
-            tooltips.add(new CraftingRecipeTooltipComponent(recipeWidth, this.peekInputs(time), this.recipe.assemble(CraftingInput.of(3, 3, this.peekInputs(time)), dynamicRegistryManager)));
+            tooltips.add(new CraftingRecipeTooltipComponent(recipeWidth, this.peekInputs(time), this.recipe.assemble(CraftingInput.of(3, 3, this.peekInputs(time)))));
             if(suffix != null) TooltipBadge.addLines(tooltips, suffix, textRenderer, widthLimit);
             TooltipBadge.addLines(tooltips, recipeIdText, textRenderer, widthLimit);
         } else {
             widthLimit = 130;
             if(prefix != null) TooltipBadge.addLines(tooltips, prefix, textRenderer, widthLimit);
-            tooltips.add(new CraftingRecipeTooltipComponent(recipeWidth, this.peekInputs(time), this.recipe.assemble(CraftingInput.of(3, 3, this.peekInputs(time)), dynamicRegistryManager)));
+            tooltips.add(new CraftingRecipeTooltipComponent(recipeWidth, this.peekInputs(time), this.recipe.assemble(CraftingInput.of(3, 3, this.peekInputs(time)))));
             if(suffix != null) TooltipBadge.addLines(tooltips, suffix, textRenderer, widthLimit);
         }
         return tooltips;

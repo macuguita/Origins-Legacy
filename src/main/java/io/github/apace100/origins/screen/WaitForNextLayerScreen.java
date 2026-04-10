@@ -5,7 +5,7 @@ import io.github.apace100.origins.origin.OriginLayer;
 import io.github.apace100.origins.registry.ModComponents;
 import java.util.ArrayList;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -42,20 +42,20 @@ public class WaitForNextLayerScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         if(maxSelection == 0) {
             openSelection();
             return;
         }
-        this.renderBackground(context, mouseX, mouseY, delta);
+        this.extractBackground(graphics, mouseX, mouseY, a);
     }
 
     @Override
-    public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         if(showDirtBackground) {
-            super.renderMenuBackground(context);
+            super.extractMenuBackground(context);
         } else {
-            super.renderTransparentBackground(context);
+            super.extractTransparentBackground(context);
         }
     }
 }

@@ -10,7 +10,7 @@ import io.github.apace100.origins.origin.OriginRegistry;
 import io.github.apace100.origins.registry.ModItems;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -18,6 +18,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ResolvableProfile;
 
@@ -45,12 +46,13 @@ public class ChooseOriginScreen extends OriginDisplayScreen {
 		originIdentifiers.forEach(originId -> {
 			Origin origin = OriginRegistry.get(originId);
 			if(origin.isChoosable()) {
-				ItemStack displayItem = origin.getDisplayItem();
-				if(displayItem.getItem() == Items.PLAYER_HEAD) {
-					if(!displayItem.has(DataComponents.PROFILE)) {
-						displayItem.set(DataComponents.PROFILE, ResolvableProfile.createResolved(player.getGameProfile()));
-					}
-				}
+//				ItemStackTemplate displayItem = origin.getDisplayItem();
+//				if(displayItem.item() == Items.PLAYER_HEAD && displayItem.item().areComponentsBound()) {
+//					ItemStack stack = displayItem.create();
+//					if(!stack.has(DataComponents.PROFILE)) {
+//						stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(player.getGameProfile()));
+//					}
+//				}
 				this.originSelection.add(origin);
 			}
 		});
@@ -122,7 +124,7 @@ public class ChooseOriginScreen extends OriginDisplayScreen {
 	}
 
 	private void initRandomOrigin() {
-		this.randomOrigin = new Origin(Origins.identifier("random"), new ItemStack(ModItems.ORB_OF_ORIGIN), Impact.NONE, -1, Integer.MAX_VALUE);
+		this.randomOrigin = new Origin(Origins.identifier("random"), new ItemStackTemplate(ModItems.ORB_OF_ORIGIN), Impact.NONE, -1, Integer.MAX_VALUE);
 		MutableComponent randomOriginText = (MutableComponent)Component.nullToEmpty("");
 		List<Identifier> randoms = layerList.get(currentLayerIndex).getRandomOrigins(Minecraft.getInstance().player);
 		randoms.sort((ia, ib) -> {
@@ -139,11 +141,11 @@ public class ChooseOriginScreen extends OriginDisplayScreen {
 	}
 
 	@Override
-	public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		if(maxSelection == 0) {
 			openNextLayerScreen();
 			return;
 		}
-		super.render(context, mouseX, mouseY, delta);
+		super.extractRenderState(graphics, mouseX, mouseY, a);
 	}
 }

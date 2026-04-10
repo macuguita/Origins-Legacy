@@ -25,7 +25,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 
 import java.util.HashMap;
@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
 public class Origin {
     public static final StreamCodec<RegistryFriendlyByteBuf, Origin> STREAM_CODEC = ByteBufUtils.composite(
         Identifier.STREAM_CODEC, Origin::getIdentifier,
-        ItemStack.OPTIONAL_STREAM_CODEC, Origin::getDisplayItem,
+        ItemStackTemplate.STREAM_CODEC, Origin::getDisplayItem,
         Impact.STREAM_CODEC, Origin::getImpact,
         ByteBufCodecs.VAR_INT, Origin::getOrder,
         ByteBufCodecs.VAR_INT, Origin::getLoadingPriority,
@@ -51,7 +51,7 @@ public class Origin {
 
     public static final SerializableData DATA = new SerializableData()
         .add("powers", SerializableDataTypes.IDENTIFIERS, Lists.newArrayList())
-        .add("icon", CompatibilityDataTypes.ITEM_OR_ITEM_STACK, new ItemStack(Items.AIR))
+        .add("icon", CompatibilityDataTypes.ITEM_STACK_TEMPLATE, new ItemStackTemplate(Items.BARRIER))
         .add("unchoosable", SerializableDataTypes.BOOLEAN, false)
         .add("order", SerializableDataTypes.INT, Integer.MAX_VALUE)
         .add("impact", OriginsDataTypes.IMPACT, Impact.NONE)
@@ -63,7 +63,7 @@ public class Origin {
     public static final Origin EMPTY;
 
     static {
-        EMPTY = register(new Origin(Identifier.fromNamespaceAndPath(Origins.MODID, "empty"), new ItemStack(Items.AIR), Impact.NONE, -1, Integer.MAX_VALUE).setUnchoosable().setSpecial());
+        EMPTY = register(new Origin(Identifier.fromNamespaceAndPath(Origins.MODID, "empty"), new ItemStackTemplate(Items.BARRIER), Impact.NONE, -1, Integer.MAX_VALUE).setUnchoosable().setSpecial());
     }
 
     public static void init() {
@@ -87,7 +87,7 @@ public class Origin {
 
     private Identifier identifier;
     private List<PowerType<?>> powerTypes = new LinkedList<>();
-    private final ItemStack displayItem;
+    private final ItemStackTemplate displayItem;
     private final Impact impact;
     private boolean isChoosable;
     private final int order;
@@ -99,16 +99,16 @@ public class Origin {
     private String nameTranslationKey;
     private String descriptionTranslationKey;
 
-    public Origin(Identifier id, ItemStack icon, Impact impact, int order, int loadingPriority) {
+    public Origin(Identifier id, ItemStackTemplate icon, Impact impact, int order, int loadingPriority) {
         this.identifier = id;
-        this.displayItem = icon.copy();
+        this.displayItem = icon;
         this.impact = impact;
         this.isChoosable = true;
         this.order = order;
         this.loadingPriority = loadingPriority;
     }
 
-    public Origin(Identifier id, ItemStack icon, Impact impact, int order, int loadingPriority, boolean choosable, List<Identifier> powerIds, String name, String description, List<OriginUpgrade> upgrades) {
+    public Origin(Identifier id, ItemStackTemplate icon, Impact impact, int order, int loadingPriority, boolean choosable, List<Identifier> powerIds, String name, String description, List<OriginUpgrade> upgrades) {
         this(id, icon, impact, order, loadingPriority);
         this.isChoosable = choosable;
         this.nameTranslationKey = name;
@@ -219,7 +219,7 @@ public class Origin {
         return impact;
     }
 
-    public ItemStack getDisplayItem() {
+    public ItemStackTemplate getDisplayItem() {
         return displayItem;
     }
 
@@ -268,7 +268,7 @@ public class Origin {
     @SuppressWarnings("unchecked")
     public static Origin createFromData(Identifier id, SerializableData.Instance data) {
         Origin origin = new Origin(id,
-            (ItemStack)data.get("icon"),
+            (ItemStackTemplate)data.get("icon"),
             (Impact)data.get("impact"),
             data.getInt("order"),
             data.getInt("loading_priority"));

@@ -19,7 +19,6 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
 public class OriginLootCondition implements LootItemCondition {
     public static final MapCodec<OriginLootCondition> CODEC = RecordCodecBuilder.mapCodec(instance ->
@@ -45,10 +44,6 @@ public class OriginLootCondition implements LootItemCondition {
     private OriginLootCondition(Identifier origin, Identifier layer) {
         this.origin = origin;
         this.layer = layer;
-    }
-
-    public LootItemConditionType getType() {
-        return ModLoot.ORIGIN_LOOT_CONDITION;
     }
 
     public boolean test(LootContext lootContext) {
@@ -90,5 +85,10 @@ public class OriginLootCondition implements LootItemCondition {
 
     public static LootItemCondition.Builder builder(Identifier origin, Identifier layer) {
         return () -> new OriginLootCondition(origin, layer);
+    }
+
+    @Override
+    public MapCodec<? extends LootItemCondition> codec() {
+        return CODEC;
     }
 }

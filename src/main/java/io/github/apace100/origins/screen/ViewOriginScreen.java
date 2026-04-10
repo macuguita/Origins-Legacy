@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -33,7 +33,7 @@ public class ViewOriginScreen extends OriginDisplayScreen {
 		originLayers = new ArrayList<>(origins.size());
 
 		origins.forEach((layer, origin) -> {
-			ItemStack displayItem = origin.getDisplayItem();
+			ItemStack displayItem = origin.getDisplayItem().create();
 			if(displayItem.getItem() == Items.PLAYER_HEAD) {
 				if(!displayItem.has(DataComponents.PROFILE)) {
 					displayItem.set(DataComponents.PROFILE, ResolvableProfile.createResolved(player.getGameProfile()));
@@ -86,15 +86,15 @@ public class ViewOriginScreen extends OriginDisplayScreen {
 			Minecraft.getInstance().setScreen(null);
 		}).bounds(guiLeft + windowWidth / 2 - 50, guiTop + windowHeight + 5, 100, 20).build());
 	}
-	
+
 	@Override
-	public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
-		super.render(context, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		super.extractRenderState(graphics, mouseX, mouseY, a);
 		if(originLayers.size() == 0) {
 			if(OriginsClient.isServerRunningOrigins) {
-				context.drawCenteredString(this.font, Component.translatable(Origins.MODID + ".gui.view_origin.empty").getString(), width / 2, guiTop + 48, 0xFFFFFFFF);
+				graphics.centeredText(this.font, Component.translatable(Origins.MODID + ".gui.view_origin.empty").getString(), width / 2, guiTop + 48, 0xFFFFFFFF);
 			} else {
-				context.drawCenteredString(this.font, Component.translatable(Origins.MODID + ".gui.view_origin.not_installed").getString(), width / 2, guiTop + 48, 0xFFFFFFFF);
+				graphics.centeredText(this.font, Component.translatable(Origins.MODID + ".gui.view_origin.not_installed").getString(), width / 2, guiTop + 48, 0xFFFFFFFF);
 			}
 		}
 	}

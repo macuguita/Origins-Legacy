@@ -1,11 +1,10 @@
 import me.modmuss50.mpp.ModPublishExtension
 import me.modmuss50.mpp.ReleaseType
-import net.fabricmc.loom.task.RemapJarTask
 import java.net.HttpURLConnection
 import java.net.URI
 
 plugins {
-	id("fabric-loom") version "1.14-SNAPSHOT"
+	id("net.fabricmc.fabric-loom") version "1.16-SNAPSHOT"
 	`maven-publish`
 	id("me.modmuss50.mod-publish-plugin") version "0.7.+"
 }
@@ -29,9 +28,11 @@ allprojects {
 }
 
 subprojects {
-	apply(plugin = "fabric-loom")
+	apply(plugin = "net.fabricmc.fabric-loom")
 
-	rootProject.tasks.getByName<RemapJarTask>("remapJar").nestedJars.from(project.tasks.getByName("remapJar"))
+	rootProject.tasks.named<Jar>("jar") {
+		from(project.tasks.named<Jar>("jar").flatMap { it.archiveFile }.map { zipTree(it) })
+	}
 
 	loom {
 		mixin {
@@ -46,6 +47,17 @@ subprojects {
 				//"NO_OBFDATA_FOR_METHOD" to "error",
 				"MISSING_INJECTOR_DESC_SINGLETARGET" to "error"
 			))
+		}
+	}
+}
+
+loom {
+	runs {
+		register("clientOrigins") {
+			client()
+			name = "Minecraft Client origins"
+			programArgs.add("--username=macuguita")
+			programArgs.add("--uuid=0e56050b-ee27-478a-a345-d2b384919081")
 		}
 	}
 }
@@ -84,27 +96,23 @@ repositories {
 dependencies {
 	//to change the versions see the gradle.properties file
 	minecraft("com.mojang:minecraft:${project.property("minecraft_version")}")
-	mappings(loom.layered {
-		officialMojangMappings()
-		parchment("org.parchmentmc.data:parchment-${project.property("parchment_version")}:${project.property("parchment_snapshot")}@zip")
-	})
-	modImplementation("net.fabricmc:fabric-loader:${project.property("loader_version")}")
+	implementation("net.fabricmc:fabric-loader:${project.property("loader_version")}")
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
+	implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
 
-	implementation(project(":apoli", "namedElements"))
-	implementation(project(":calio", "namedElements"))
+	implementation(project(":apoli"))
+	implementation(project(":calio"))
 
-	modApi("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${property("cca_version")}")
-	modApi("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${property("cca_version")}")
+	api("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${property("cca_version")}")
+	api("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${property("cca_version")}")
 
-	modApi("me.shedaniel.cloth:cloth-config-fabric:${project.property("clothconfig_version")}") {
+	api("me.shedaniel.cloth:cloth-config-fabric:${project.property("clothconfig_version")}") {
 		exclude(group = "net.fabricmc.fabric-api")
 	}
 
-	modImplementation("com.terraformersmc:modmenu:${project.property("modmenu_version")}")
-	modRuntimeOnly("maven.modrinth:lithium:mc1.21.11-0.21.1-fabric")
+	implementation("com.terraformersmc:modmenu:${project.property("modmenu_version")}")
+	runtimeOnly("maven.modrinth:lithium:mc26.1.2-0.24.1-fabric")
 
 	include(implementation("com.moulberry:mixinconstraints:1.0.8")!!)
 }
@@ -124,10 +132,10 @@ tasks.processResources {
 // see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
 tasks.withType<JavaCompile>().configureEach {
 	options.encoding = "UTF-8"
-	options.release.set(17)
+	options.release.set(25)
 }
 
-val targetJavaVersion = "17"
+val targetJavaVersion = "25"
 
 java {
 	val javaVersion = JavaVersion.toVersion(targetJavaVersion)
@@ -174,7 +182,7 @@ publishing {
 }
 
 project.extensions.configure<ModPublishExtension>("publishMods") {
-	file = project.tasks.named<RemapJarTask>("remapJar").get().archiveFile
+	file = tasks.jar.map { it.archiveFile.get() }
 	displayName = "Origins: Legacy v${project.version}"
 	version = project.version as String
 	changelog = System.getenv("RELEASE_DESCRIPTION") ?: ""
