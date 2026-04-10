@@ -30,10 +30,6 @@ allprojects {
 subprojects {
 	apply(plugin = "net.fabricmc.fabric-loom")
 
-	rootProject.tasks.named<Jar>("jar") {
-		from(project.tasks.named<Jar>("jar").flatMap { it.archiveFile }.map { zipTree(it) })
-	}
-
 	loom {
 		mixin {
 			showMessageTypes.set(true)
@@ -103,6 +99,9 @@ dependencies {
 
 	implementation(project(":apoli"))
 	implementation(project(":calio"))
+
+	include(project(":apoli"))
+	include(project(":calio"))
 
 	api("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${property("cca_version")}")
 	api("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${property("cca_version")}")
