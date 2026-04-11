@@ -233,15 +233,14 @@ public class OriginDisplayScreen extends Screen {
     private void renderOriginName(GuiGraphicsExtractor context) {
         FormattedText originName = font.substrByWidth(getCurrentOrigin().getName(), windowWidth - 36);
         context.text(font, originName.getString(), guiLeft + 39, guiTop + 19, 0xFFFFFFFF);
-        ItemStackTemplate is = getCurrentOrigin().getDisplayItem();
-        if(is.item() == Items.PLAYER_HEAD && is.item().areComponentsBound()) {
-            ItemStack stack = is.create();
+        ItemStack is = getCurrentOrigin().getDisplayItem().create();
+        if(is.getItem() == Items.PLAYER_HEAD) {
             LocalPlayer player = Minecraft.getInstance().player;
-            if(!stack.has(DataComponents.PROFILE) && player != null) {
-                stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(player.getGameProfile()));
+            if(!is.has(DataComponents.PROFILE) && player != null) {
+                is.set(DataComponents.PROFILE, ResolvableProfile.createResolved(player.getGameProfile()));
             }
         }
-        context.item(is.create(), guiLeft + 15, guiTop + 15);
+        context.item(is, guiLeft + 15, guiTop + 15);
     }
 
     private void renderWindowBackground(GuiGraphicsExtractor context, int offsetYStart, int offsetYEnd) {
