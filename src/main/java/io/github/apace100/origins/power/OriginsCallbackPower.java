@@ -2,9 +2,10 @@ package io.github.apace100.origins.power;
 
 import io.github.apace100.apoli.power.ActionOnCallbackPower;
 import io.github.apace100.apoli.power.PowerType;
-import java.util.function.Consumer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.function.Consumer;
 
 public class OriginsCallbackPower extends ActionOnCallbackPower {
 

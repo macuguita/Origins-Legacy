@@ -1,10 +1,8 @@
 package io.github.apace100.origins.badge;
 
-import io.github.apace100.apoli.power.*;
+import io.github.apace100.apoli.power.PowerType;
 import io.github.apace100.calio.data.SerializableData;
 import io.github.apace100.origins.util.PowerKeyManager;
-import java.util.LinkedList;
-import java.util.List;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
@@ -13,6 +11,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
+
+import java.util.LinkedList;
+import java.util.List;
 
 public record KeybindBadge(Identifier spriteId, String text) implements Badge {
 

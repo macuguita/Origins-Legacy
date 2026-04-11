@@ -9,7 +9,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public record OriginListPacket(Map<Identifier, OriginHolder> origins) implements CustomPacketPayload {

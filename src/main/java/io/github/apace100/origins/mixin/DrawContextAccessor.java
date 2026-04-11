@@ -1,15 +1,7 @@
 package io.github.apace100.origins.mixin;
 
-import net.minecraft.resources.Identifier;
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Invoker;
-
-import java.util.List;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(GuiGraphicsExtractor.class)
 public interface DrawContextAccessor {

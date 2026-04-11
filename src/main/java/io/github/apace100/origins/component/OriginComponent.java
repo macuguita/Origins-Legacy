@@ -1,6 +1,5 @@
 package io.github.apace100.origins.component;
 
-import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.power.ModifyPlayerSpawnPower;
 import io.github.apace100.apoli.power.Power;
@@ -11,13 +10,15 @@ import io.github.apace100.origins.origin.OriginLayers;
 import io.github.apace100.origins.origin.OriginRegistry;
 import io.github.apace100.origins.power.OriginsCallbackPower;
 import io.github.apace100.origins.registry.ModComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
+import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
 
 public interface OriginComponent extends AutoSyncedComponent {
 

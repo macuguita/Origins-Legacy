@@ -1,9 +1,10 @@
 package io.github.apace100.origins.origin;
 
+import net.minecraft.resources.Identifier;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Stream;
-import net.minecraft.resources.Identifier;
 
 public class OriginRegistry {
 

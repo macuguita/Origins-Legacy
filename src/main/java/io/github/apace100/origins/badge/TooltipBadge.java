@@ -2,14 +2,15 @@ package io.github.apace100.origins.badge;
 
 import io.github.apace100.apoli.power.PowerType;
 import io.github.apace100.calio.data.SerializableData;
-import java.util.LinkedList;
-import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
+
+import java.util.LinkedList;
+import java.util.List;
 
 public record TooltipBadge(Identifier spriteId, Component text) implements Badge {
 

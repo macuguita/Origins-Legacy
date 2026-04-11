@@ -6,9 +6,6 @@ import io.github.apace100.origins.OriginsClient;
 import io.github.apace100.origins.origin.Origin;
 import io.github.apace100.origins.origin.OriginLayer;
 import io.github.apace100.origins.registry.ModComponents;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -19,6 +16,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ResolvableProfile;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 
 public class ViewOriginScreen extends OriginDisplayScreen {
 

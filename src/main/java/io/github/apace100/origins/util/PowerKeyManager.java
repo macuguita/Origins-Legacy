@@ -1,9 +1,10 @@
 package io.github.apace100.origins.util;
 
 import io.github.apace100.apoli.power.*;
+import net.minecraft.resources.Identifier;
+
 import java.util.HashMap;
 import java.util.List;
-import net.minecraft.resources.Identifier;
 
 public class PowerKeyManager {
 
