@@ -1,5 +1,6 @@
 package io.github.apace100.origins.mixin;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import io.github.apace100.origins.Origins;
 import io.github.apace100.origins.component.OriginComponent;
 import io.github.apace100.origins.origin.Origin;
@@ -27,8 +28,8 @@ public class OriginUpgradeMixin {
     @Shadow
     private ServerPlayer player;
 
-    @Inject(method = "award", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerAdvancements;unregisterListeners(Lnet/minecraft/advancements/AdvancementHolder;)V"), locals = LocalCapture.CAPTURE_FAILHARD)
-    private void checkOriginUpgrade(AdvancementHolder advancement, String criterionKey, CallbackInfoReturnable<Boolean> cir, boolean bl, AdvancementProgress advancementProgress, boolean bl2) {
+    @Inject(method = "award", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerAdvancements;unregisterListeners(Lnet/minecraft/advancements/AdvancementHolder;)V"))
+    private void checkOriginUpgrade(AdvancementHolder advancement, String criterionKey, CallbackInfoReturnable<Boolean> cir, @Local(name = "progress") AdvancementProgress advancementProgress) {
         if(advancementProgress.isDone()) {
             Origin.get(player).forEach((layer, o) -> {
                 Optional<OriginUpgrade> upgrade = o.getUpgrade(advancement);
