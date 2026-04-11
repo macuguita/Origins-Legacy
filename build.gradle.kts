@@ -1,12 +1,8 @@
-import me.modmuss50.mpp.ModPublishExtension
-import me.modmuss50.mpp.ReleaseType
-import java.net.HttpURLConnection
-import java.net.URI
-
 plugins {
 	id("net.fabricmc.fabric-loom") version "1.16-SNAPSHOT"
 	`maven-publish`
 	id("me.modmuss50.mod-publish-plugin") version "0.7.+"
+	id("co.uzzu.dotenv.gradle") version "4.0.0"
 }
 
 base {
@@ -97,8 +93,8 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
 
-	implementation(project(":apoli"))
-	implementation(project(":calio"))
+	api(project(":apoli"))
+	api(project(":calio"))
 
 	include(project(":apoli"))
 	include(project(":calio"))
@@ -163,97 +159,22 @@ tasks.publish {
 publishing {
 	publications {
 		create<MavenPublication>("mavenJava") {
-			artifactId = project.property("archives_base_name") as String
+			groupId = property("maven_group") as String
+			artifactId = (property("archives_base_name") as String)
+			version = "${project.property("mod_version")}+${project.property("minecraft_version")}"
 			from(components["java"])
 		}
 	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
 	repositories {
-		maven("https://mvn.devos.one/releases") {
-			name = "devOS"
+		mavenLocal()
+		maven {
+			name = "macuguita"
+			url = uri("https://maven.macuguita.com/releases")
+
 			credentials {
-				username = System.getenv()["MAVEN_USER"]
-				password = System.getenv()["MAVEN_PASS"]
+				username = env.MAVEN_USERNAME.orNull()
+				password = env.MAVEN_KEY.orNull()
 			}
-		}
-	}
-}
-
-project.extensions.configure<ModPublishExtension>("publishMods") {
-	file = tasks.jar.map { it.archiveFile.get() }
-	displayName = "Origins: Legacy v${project.version}"
-	version = project.version as String
-	changelog = System.getenv("RELEASE_DESCRIPTION") ?: ""
-	type = ReleaseType.STABLE
-	modLoaders.add("fabric")
-
-	dryRun = providers.environmentVariable("MODRINTH_TOKEN").getOrNull() == null
-			|| providers.environmentVariable("CURSEFORGE_TOKEN").getOrNull() == null
-
-	modrinth {
-		projectId = project.property("publishing.modrinth").toString()
-		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-		minecraftVersions.add(project.property("minecraft_version") as String)
-
-		requires("fabric-api")
-		embeds("cloth-config", "cardinal-components-api", "pal", "additionalentityattributes")
-	}
-
-	curseforge {
-		type = ReleaseType.STABLE
-		projectId = project.property("publishing.curseforge").toString()
-		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
-		minecraftVersions.add(project.property("minecraft_version") as String)
-
-		requires("fabric-api")
-		embeds("cloth-config", "cardinal-components-api", "pal")
-	}
-}
-
-tasks.named("publishMavenJavaPublicationToDevOSRepository") {
-	onlyIf {
-		val group = project.property("maven_group") as String
-		val artifactId = project.property("archives_base_name") as String
-		val version = project.version.toString()
-
-		try {
-			val connection = URI.create("https://mvn.devos.one/releases/${group.replace(".", "/")}/${artifactId}/${version}/${artifactId}-${version}.jar").toURL().openConnection() as HttpURLConnection
-			connection.requestMethod = "GET"
-			connection.connect()
-
-			connection.responseCode != 200
-		} catch (_: Exception) {
-			false
-		}
-	}
-}
-
-tasks.named("publishCurseforge") {
-	onlyIf {
-		try {
-			// this is how CurseForge has it set up? seriously?
-			val connection = URI.create("https://minecraft.curseforge.com/api/maven/origins-legacy/Origins/Legacy/Origins-Legacy-${version}.jar").toURL().openConnection() as HttpURLConnection
-			connection.requestMethod = "GET"
-			connection.connect()
-
-			connection.responseCode != 200
-		} catch (_: Exception) {
-			false
-		}
-	}
-}
-
-tasks.named("publishModrinth") {
-	onlyIf {
-		try {
-			val connection = URI.create("https://api.modrinth.com/v2/project/origins-legacy/version/${version}").toURL().openConnection() as HttpURLConnection
-			connection.requestMethod = "GET"
-			connection.connect()
-
-			connection.responseCode != 200
-		} catch (_: Exception) {
-			false
 		}
 	}
 }
