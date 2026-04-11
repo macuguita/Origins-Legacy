@@ -115,7 +115,7 @@ public class OriginCommand {
 			
 		}
 		
-		else serverCommandSource.sendFailure(Component.translatable("commands.origin.unregistered_in_layer", origin.getIdentifier(), originLayer.getIdentifier()));
+		else serverCommandSource.sendFailure(Component.translatable("commands.origin.unregistered_in_layer", origin.getIdentifier().toString(), originLayer.getIdentifier().toString()));
 		
 		return processedTargets;
 		
@@ -136,7 +136,7 @@ public class OriginCommand {
 		
 		int processedTargets = 0;
 		
-		if (origin.equals(Origin.EMPTY) || originLayer.getOrigins().contains(origin.getIdentifier())) {
+		if (origin.equals(Origin.EMPTY) || originLayer.getOrigins().contains(origin.getIdentifier().toString())) {
 			
 			for (ServerPlayer target : targets) {
 				OriginComponent originComponent = ModComponents.ORIGIN.get(target);
@@ -152,7 +152,7 @@ public class OriginCommand {
 			
 		}
 		
-		else serverCommandSource.sendFailure(Component.translatable("commands.origin.unregistered_in_layer", origin.getIdentifier(), originLayer.getIdentifier()));
+		else serverCommandSource.sendFailure(Component.translatable("commands.origin.unregistered_in_layer", origin.getIdentifier().toString(), originLayer.getIdentifier().toString()));
 		
 		return processedTargets;
 		
@@ -173,7 +173,7 @@ public class OriginCommand {
 		OriginLayer originLayer = LayerArgumentType.getLayer(commandContext, "layer");
 		Origin origin = originComponent.getOrigin(originLayer);
 		
-		serverCommandSource.sendSuccess(() -> Component.translatable("commands.origin.get.result", target.getDisplayName().getString(), Component.translatable(originLayer.getTranslationKey()), origin.getName(), origin.getIdentifier()), true);
+		serverCommandSource.sendSuccess(() -> Component.translatable("commands.origin.get.result", target.getDisplayName().getString(), Component.translatable(originLayer.getTranslationKey()), origin.getName(), origin.getIdentifier().toString()), true);
 		
 		return 1;
 		
